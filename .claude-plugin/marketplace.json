@@ -4,16 +4,18 @@
     "name": "PosteAhora",
     "url": "https://posteahora.com"
   },
+  "description": "PosteAhora plugin marketplace: schedule and publish social posts to 16 networks from Claude.",
   "plugins": [
     {
       "name": "posteahora",
       "source": "./plugin",
-      "description": "Plan, schedule and publish social posts across Instagram, X, LinkedIn, Threads, Facebook, TikTok, Google Business and more — from Claude. Bundles the PosteAhora MCP connector and posting skills.",
-      "version": "0.1.0",
+      "description": "Plan, schedule and publish social posts to 16 networks (Instagram, TikTok, YouTube, X, LinkedIn, Threads, Facebook, Bluesky, Pinterest, Google Business and more) from Claude. Bundles the hosted PosteAhora MCP connector (OAuth sign-in) and posting skills.",
+      "version": "0.2.0",
       "author": {
         "name": "PosteAhora",
         "url": "https://posteahora.com"
-      }
+      },
+      "displayName": "PosteAhora"
     }
   ]
 }
