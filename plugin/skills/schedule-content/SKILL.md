@@ -2,8 +2,8 @@
 name: schedule-content
 description: >
   Create, schedule and publish social posts across the user's connected networks
-  (Instagram, X/Twitter, LinkedIn, Threads, Facebook, TikTok, Google Business and
-  more) using the PosteAhora MCP tools. Trigger on "schedule my posts", "post this to Instagram",
+  (Instagram, TikTok, YouTube, X/Twitter, LinkedIn, Threads, Facebook, Bluesky,
+  Pinterest, Google Business and more) using the PosteAhora MCP tools. Trigger on "schedule my posts", "post this to Instagram",
   "schedule these posts", "post this to X and LinkedIn", "plan my week of content",
   "publish now", or similar.
 ---
@@ -26,9 +26,11 @@ anything goes live (see Guardrails).
 - **Which channels** — map each to an `accountId` from `list_accounts`.
 - **When** — now, or a specific date/time. Assume the user's local timezone;
   scheduled times must be in the future (ISO 8601).
-- **Media** (optional) — only attach media the user actually provides. To upload a
-  file, use **`create_upload_url`** → have the user `PUT` the bytes → use the
-  returned `publicUrl` in `mediaUrls`. Never fabricate media URLs.
+- **Media** (optional) — only attach media the user actually provides. For a
+  public link, use **`media_import_url`**. For a local file, use
+  **`create_upload_url`**, `PUT` the bytes to the returned `uploadUrl`, and use
+  the returned `publicUrl`. Put the result in `mediaUrls`. Never fabricate media
+  URLs.
 - **Per-platform tweaks** (optional) — shorter text for X, TikTok draft mode, etc.
 
 ## Steps
@@ -40,6 +42,8 @@ anything goes live (see Guardrails).
    - **Publish now:** `create_post` with `status: "published"`.
    - **Schedule:** `schedule_post` with `scheduledAt` (future ISO 8601).
    - **Draft only:** `create_post` with `status: "draft"`.
+   - **Publish an existing draft or scheduled post now:** `publish_post_now`
+     with its id from `list_posts`.
 4. After creating, confirm with `list_posts` or `get_post_status` and report back:
    what was scheduled/published, to which channels, at what time.
 

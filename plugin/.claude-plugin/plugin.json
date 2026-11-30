@@ -1,12 +1,33 @@
 {
   "name": "posteahora",
+  "displayName": "PosteAhora",
   "version": "0.2.0",
   "description": "Plan content, collect post ideas, and publish to 16 social networks (Instagram, TikTok, YouTube, X, LinkedIn, Threads, Facebook, Bluesky, Pinterest, Google Business and more) from Claude, powered by PosteAhora.",
   "author": {
     "name": "PosteAhora",
+    "email": "hello@posteahora.com",
     "url": "https://posteahora.com"
   },
-  "homepage": "https://posteahora.com",
+  "homepage": "https://posteahora.com/docs/mcp/claude",
+  "repository": "https://github.com/posteahora/plugin",
   "license": "MIT",
-  "installationPreference": "available"
+  "keywords": [
+    "social-media",
+    "scheduling",
+    "instagram",
+    "tiktok",
+    "linkedin",
+    "youtube",
+    "x",
+    "threads",
+    "bluesky",
+    "pinterest",
+    "content-calendar",
+    "analytics"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://posteahora.com/docs/mcp/claude",
+  "supportUrl": "https://posteahora.com/docs/mcp/claude",
+  "privacyPolicyUrl": "https://posteahora.com/privacy",
+  "termsOfServiceUrl": "https://posteahora.com/terms"
 }

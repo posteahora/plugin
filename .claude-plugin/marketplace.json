@@ -4,6 +4,7 @@
     "name": "PosteAhora",
     "url": "https://posteahora.com"
   },
+  "description": "PosteAhora plugin marketplace: schedule and publish social posts to 16 networks from Claude.",
   "plugins": [
     {
       "name": "posteahora",
@@ -13,7 +14,8 @@
       "author": {
         "name": "PosteAhora",
         "url": "https://posteahora.com"
-      }
+      },
+      "displayName": "PosteAhora"
     }
   ]
 }
