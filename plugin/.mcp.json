@@ -2,7 +2,7 @@
   "mcpServers": {
     "posteahora": {
       "type": "http",
-      "url": "${POSTEAHORA_CONNECTOR_URL}"
+      "url": "https://mcp.posteahora.com/mcp"
     }
   }
 }

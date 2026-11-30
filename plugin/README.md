@@ -1,40 +1,34 @@
-# PosteAhora plugin for Claude (Cowork / claude.ai)
+# PosteAhora plugin for Claude
 
 Bundles the PosteAhora **MCP connector** + **Skills** so Claude can plan content,
-collect post ideas into your kanban, and publish across your connected social
-platforms.
+collect post ideas into your kanban, and publish to your connected social
+accounts on 16 networks.
 
 ## What's inside
-- `.mcp.json` — the hosted PosteAhora MCP server; its URL is read from the
-  `POSTEAHORA_CONNECTOR_URL` environment variable (nothing to edit).
+- `.mcp.json` — the hosted PosteAhora MCP server, `https://mcp.posteahora.com/mcp`
+  (OAuth sign-in, nothing to edit).
 - `skills/` — `collect-post-ideas`, `schedule-content`, `analytics-report`.
 
 ## Setup
-1. In PosteAhora → **Settings → API & integrations**, generate your **Connector URL**
-   (requires the API/MCP add-on). It looks like
-   `https://mcp.posteahora.com/mcp/u_…`.
-2. Set it as an environment variable so the plugin picks it up automatically:
-   ```bash
-   export POSTEAHORA_CONNECTOR_URL="https://mcp.posteahora.com/mcp/u_…"
-   ```
-   Add it to your shell profile (`~/.zshrc`, `~/.bashrc`) to persist it.
-3. Install the plugin, then reload Claude Code.
+1. Install the plugin and reload Claude Code.
+2. Run `/mcp`, pick **posteahora**, choose **Authenticate**, then sign in to
+   PosteAhora in the browser and pick a workspace.
 
-A Connector URL is **bound to one workspace** (the one active when you generated
-it): the tools act on that workspace's accounts, posts and ideas only. For
-another workspace, generate a Connector URL there. A viewer-role connector can
-read but not create or publish.
+Every tool call runs in that workspace with your role there: a viewer can read
+but not create or publish. To switch workspaces, clear the authentication in
+`/mcp` and sign in again.
 
 ## Using it
-- "Brainstorm 8 post ideas about Mulu, tag them eng" → the `collect-post-ideas`
-  skill drops them into your Ideas board (Unassigned).
+- "Brainstorm 8 post ideas about our launch, tag them eng" → the
+  `collect-post-ideas` skill drops them into your Ideas board (Unassigned).
 - "Show my connected accounts" / "create a draft post …" → MCP tools
   (`list_accounts`, `create_post`, `schedule_post`, …).
 
 ## Tools exposed by the MCP server
-`list_accounts`, `list_ideas`, `create_idea`, `create_post`, `schedule_post`,
-`list_posts`, `get_post_status`, `upload_media`.
+32 tools covering accounts, posts, ideas, media upload, analytics, link-in-bio
+pages, engagement automations and client reports. Publishing tools are marked
+destructive, so Claude asks before anything goes out.
 
 ## Security
-The connector URL is a capability URL — the secret is in the URL. Treat it like a
-password; if it leaks, hit **Revoke** in Settings and a new one replaces it.
+OAuth 2.1 with PKCE; tokens are short-lived and refresh automatically. No secret
+lives in the plugin files or your environment.

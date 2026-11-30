@@ -3,8 +3,8 @@
 A [Claude Code](https://claude.com/claude-code) plugin marketplace for
 [PosteAhora](https://posteahora.com). Install it to connect the **PosteAhora MCP
 server** and a set of **posting skills** so Claude can plan, schedule and publish
-social content across Instagram, X, LinkedIn, Threads, Facebook, TikTok, Google
-Business and more — right from your editor.
+social content across 16 networks: Instagram, TikTok, YouTube, X, LinkedIn,
+Threads, Facebook, Bluesky, Pinterest, Google Business and more — right from your editor.
 
 ## Install
 
@@ -17,39 +17,33 @@ In Claude Code, add this marketplace and install the plugin:
 
 Then restart Claude Code when prompted.
 
-## Set your connector
+## Sign in
 
-The plugin ships an MCP connector whose URL is read from an environment variable —
-so you never edit plugin files, and it survives plugin updates:
+The plugin connects to the hosted PosteAhora MCP server at
+`https://mcp.posteahora.com/mcp`. There is nothing to configure: the first time
+Claude uses a PosteAhora tool, run `/mcp`, pick **posteahora** and choose
+**Authenticate**. A browser window opens where you sign in to PosteAhora (email or
+Google) and pick the workspace Claude should work in.
 
-1. In PosteAhora → **Settings → API & integrations**, generate your Connector URL
-   (requires the API/MCP add-on). It looks like `https://mcp.posteahora.com/mcp/u_…`.
-2. Set it as `POSTEAHORA_CONNECTOR_URL` and add it to your shell profile so it persists:
+Access tokens are short-lived and refresh automatically. To disconnect, clear the
+authentication in `/mcp`.
 
-   ```bash
-   export POSTEAHORA_CONNECTOR_URL="https://mcp.posteahora.com/mcp/u_…"
-   ```
-
-3. Reload Claude Code (`/reload-plugins` or restart). The connector picks up the URL
-   automatically — the Connector URL is a secret, so keeping it in your env (not in
-   any repo or plugin file) is exactly right.
-
-Prefer a local key-based setup instead of the hosted connector? Use
+Prefer a local, key-based setup instead? Use
 [`@posteahora/mcp`](https://github.com/posteahora/mcp).
 
 ## Workspaces
 
-Your Connector URL is **bound to one workspace** — the one active when you
-generated it. So `list_accounts`, `list_posts` and analytics cover **that
-workspace** only. To work in another workspace, switch to it in PosteAhora,
-generate a Connector URL there, and point `POSTEAHORA_CONNECTOR_URL` at it.
-Writes are role-gated: a **viewer** connector can read but not create, schedule
-or publish.
+Every tool call runs inside the workspace you picked when you signed in, with the
+role you have there: `list_accounts`, `list_posts` and analytics cover that
+workspace only, and a **viewer** can read but not create, schedule or publish. To
+switch workspaces, clear the authentication in `/mcp` and sign in again.
 
 ## What's included
 
-**MCP connector** — `list_accounts`, `create_idea`, `create_post`, `schedule_post`,
-`get_analytics`, `upload_media` and more.
+**MCP connector** — 32 tools: accounts, posts (`create_post`, `schedule_post`,
+`publish_post_now`), ideas, media upload, analytics, link-in-bio pages,
+engagement automations and client reports. Publishing tools are marked
+destructive, so Claude asks before anything goes out.
 
 **Skills**
 
@@ -64,8 +58,8 @@ morning"* or *"how did my posts do last month?"*
 
 ## Security
 
-The Connector URL is a capability URL — the secret is in the URL, so treat it like
-a password. If it leaks, hit **Revoke** in Settings → API & integrations.
+Sign-in uses OAuth 2.1 with PKCE; no secret is stored in the plugin or in your
+shell. Workspace membership, role and plan are re-checked on every request.
 
 ## Related
 
