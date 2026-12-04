@@ -1,14 +1,16 @@
-# PosteAhora — Claude Code plugin
+# PosteAhora — plugin for Claude Code, Grok Build, Cursor and Gemini CLI
 
-A [Claude Code](https://claude.com/claude-code) plugin marketplace for
-[PosteAhora](https://posteahora.com). Install it to connect the **PosteAhora MCP
-server** and a set of **posting skills** so Claude can plan, schedule and publish
-social content across 16 networks: Instagram, TikTok, YouTube, X, LinkedIn,
-Threads, Facebook, Bluesky, Pinterest, Google Business and more — right from your editor.
+A plugin for [PosteAhora](https://posteahora.com). Install it to connect the
+**PosteAhora MCP server** and a set of **posting skills** so your coding agent
+can plan, schedule and publish social content across 16 networks: Instagram,
+TikTok, YouTube, X, LinkedIn, Threads, Facebook, Bluesky, Pinterest, Google
+Business and more — right from your editor.
 
 ## Install
 
-In Claude Code, add this marketplace and install the plugin:
+### Claude Code
+
+Add this marketplace and install the plugin:
 
 ```
 /plugin marketplace add posteahora/plugin
@@ -17,11 +19,27 @@ In Claude Code, add this marketplace and install the plugin:
 
 Then restart Claude Code when prompted.
 
+### Grok Build and Cursor
+
+Grok Build reads Claude Code marketplaces as they are, so the commands above
+work there too. The repository also carries a `.cursor-plugin/marketplace.json`
+for the Cursor / Grok Build plugin marketplace.
+
+### Gemini CLI
+
+```
+gemini extensions install https://github.com/posteahora/plugin
+```
+
+The extension (`gemini-extension.json`) adds the same hosted MCP server and a
+`GEMINI.md` context file with usage notes. Gemini CLI opens the browser sign-in
+on the first tool call.
+
 ## Sign in
 
 The plugin connects to the hosted PosteAhora MCP server at
-`https://mcp.posteahora.com/mcp`. There is nothing to configure: the first time
-Claude uses a PosteAhora tool, run `/mcp`, pick **posteahora** and choose
+`https://mcp.posteahora.com/mcp`. There is nothing to configure. In Claude Code,
+the first time Claude uses a PosteAhora tool, run `/mcp`, pick **posteahora** and choose
 **Authenticate**. A browser window opens where you sign in to PosteAhora (email or
 Google) and pick the workspace Claude should work in.
 

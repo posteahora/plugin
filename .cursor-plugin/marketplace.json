@@ -1,0 +1,33 @@
+{
+  "name": "posteahora",
+  "owner": {
+    "name": "PosteAhora",
+    "email": "hello@posteahora.com"
+  },
+  "metadata": {
+    "description": "PosteAhora: plan, schedule and publish social posts to 16 networks from your editor."
+  },
+  "plugins": [
+    {
+      "name": "posteahora",
+      "source": "plugin",
+      "description": "Plan content, collect post ideas and publish to 16 social networks (Instagram, TikTok, YouTube, X, LinkedIn, Threads, Facebook, Bluesky, Pinterest, Google Business and more). Bundles the hosted PosteAhora MCP server (OAuth sign-in, no API key) and posting skills.",
+      "version": "0.2.0",
+      "author": {
+        "name": "PosteAhora",
+        "email": "hello@posteahora.com"
+      },
+      "homepage": "https://posteahora.com/docs/mcp/cursor",
+      "repository": "https://github.com/posteahora/plugin",
+      "license": "MIT",
+      "keywords": ["posteahora", "social media scheduler", "schedule posts", "instagram", "tiktok", "linkedin", "content calendar"],
+      "logo": "https://raw.githubusercontent.com/posteahora/plugin/main/plugin/assets/icon.png",
+      "category": "productivity",
+      "mcpServers": {
+        "posteahora": {
+          "url": "https://mcp.posteahora.com/mcp"
+        }
+      }
+    }
+  ]
+}
