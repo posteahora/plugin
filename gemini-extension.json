@@ -1,6 +1,6 @@
 {
   "name": "posteahora",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Plan, schedule and publish social posts to 16 networks (Instagram, TikTok, YouTube, X, LinkedIn, Threads, Bluesky, Pinterest and more) through the hosted PosteAhora MCP server. OAuth sign-in, no API key.",
   "mcpServers": {
     "posteahora": {

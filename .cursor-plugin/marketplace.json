@@ -12,7 +12,7 @@
       "name": "posteahora",
       "source": "plugin",
       "description": "Plan content, collect post ideas and publish to 16 social networks (Instagram, TikTok, YouTube, X, LinkedIn, Threads, Facebook, Bluesky, Pinterest, Google Business and more). Bundles the hosted PosteAhora MCP server (OAuth sign-in, no API key) and posting skills.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": {
         "name": "PosteAhora",
         "email": "hello@posteahora.com"

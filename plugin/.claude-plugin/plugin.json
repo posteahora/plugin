@@ -1,7 +1,7 @@
 {
   "name": "posteahora",
   "displayName": "PosteAhora",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Plan content, collect post ideas, and publish to 16 social networks (Instagram, TikTok, YouTube, X, LinkedIn, Threads, Facebook, Bluesky, Pinterest, Google Business and more) from Claude, powered by PosteAhora.",
   "author": {
     "name": "PosteAhora",
