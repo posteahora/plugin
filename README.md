@@ -1,4 +1,4 @@
-# PosteAhora — plugin for Claude Code, Grok Build, Cursor and Gemini CLI
+# PosteAhora — plugin for Claude Code, Grok Build, Cursor, Gemini CLI and Kimi Code
 
 A plugin for [PosteAhora](https://posteahora.com). Install it to connect the
 **PosteAhora MCP server** and a set of **posting skills** so your coding agent
@@ -34,6 +34,16 @@ gemini extensions install https://github.com/posteahora/plugin
 The extension (`gemini-extension.json`) adds the same hosted MCP server and a
 `GEMINI.md` context file with usage notes. Gemini CLI opens the browser sign-in
 on the first tool call.
+
+### Kimi Code
+
+```
+/plugins install https://github.com/posteahora/plugin
+```
+
+The repository carries a Kimi plugin manifest (`.kimi-plugin/plugin.json`) with
+the same hosted MCP server and skills. Sign in once with
+`/mcp-config login posteahora`; a browser window opens for the PosteAhora sign-in.
 
 ## Sign in
 
