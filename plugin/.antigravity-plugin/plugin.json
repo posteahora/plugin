@@ -4,7 +4,7 @@
   "displayName": "PosteAhora",
   "description": "Schedule and publish posts to 16 social networks, read analytics, answer messages and comments, and set up auto-replies.",
   "version": "1.0.0",
-  "logo": ".claude-plugin/icon.png",
+  "logo": "assets/icon.png",
   "suggestedPrompts": [
     "Schedule this caption to Instagram and LinkedIn for Tuesday at 13:00",
     "How did my posts do in the last 7 days?",
