@@ -1,7 +1,7 @@
 {
   "name": "posteahora",
-  "version": "0.2.2",
-  "description": "Plan, schedule and publish social posts to 16 networks (Instagram, TikTok, YouTube, X, LinkedIn, Threads, Facebook, Bluesky, Pinterest, Google Business and more) through the hosted PosteAhora MCP server. OAuth sign-in, no API key.",
+  "version": "1.0.0",
+  "description": "Plan, schedule and publish social posts to 16 networks (Instagram, TikTok, YouTube, X, LinkedIn, Threads, Facebook, Bluesky, Pinterest, Google Business and more) through the hosted PosteAhora MCP server. OAuth sign-in, no API key. The tools can publish posts, send messages and public replies, delete content in PosteAhora and, for owners and admins, manage team access.",
   "author": {
     "name": "PosteAhora",
     "email": "hello@posteahora.com",
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "PosteAhora",
     "shortDescription": "Schedule and publish social posts to 16 networks",
-    "longDescription": "Connects the hosted PosteAhora MCP server and three posting skills: collect post ideas into your Ideas board, create, schedule and publish posts across your connected channels, and summarize analytics. Sign in once with /mcp-config login posteahora.",
+    "longDescription": "Connects the hosted PosteAhora MCP server and eleven skills: write, schedule and publish posts, collect ideas, prepare media, answer messages and comments, set up auto-replies, import a CSV or an RSS feed, build a link-in-bio page, manage team access and summarize analytics. Sign in once with /mcp-config login posteahora.",
     "developerName": "PosteAhora",
     "websiteURL": "https://posteahora.com"
   }

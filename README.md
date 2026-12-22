@@ -51,7 +51,7 @@ The plugin connects to the hosted PosteAhora MCP server at
 `https://mcp.posteahora.com/mcp`. There is nothing to configure. In Claude Code,
 the first time Claude uses a PosteAhora tool, run `/mcp`, pick **posteahora** and choose
 **Authenticate**. A browser window opens where you sign in to PosteAhora (email or
-Google) and pick the workspace Claude should work in.
+Google) and tick the workspaces Claude may work in.
 
 Access tokens are short-lived and refresh automatically. To disconnect, clear the
 authentication in `/mcp`.
@@ -61,31 +61,42 @@ Prefer a local, key-based setup instead? Use
 
 ## Workspaces
 
-Every tool call runs inside the workspace you picked when you signed in, with the
-role you have there: `list_accounts`, `list_posts` and analytics cover that
-workspace only, and a **viewer** can read but not create, schedule or publish. To
-switch workspaces, clear the authentication in `/mcp` and sign in again.
+Every tool call runs inside a workspace you ticked when you signed in, with the
+role you have there: a **viewer** can read but not create, schedule or publish.
+With several workspaces ticked, each call names the one it is for, and the answer
+says where it ran. To change the list, clear the authentication in `/mcp` and sign
+in again.
 
 ## What's included
 
-**MCP connector**: accounts, posts (`create_post`, `schedule_post`,
-`publish_post_now`), ideas, media upload, analytics, link-in-bio pages,
-auto-reply rules and client reports. Its tools can publish posts to your social
-accounts, set up rules that send direct messages and public replies for you,
-publish your link-in-bio page, and delete posts, ideas and rules in PosteAhora.
-They can't pay for anything or change who has access. The full list is in
+**MCP connector**: posts, ideas, media, analytics, reports, the inbox (messages and
+comments), auto-reply rules, CSV import, RSS feeds, link-in-bio pages and team
+access. Its tools can publish posts to your social accounts, send direct messages and
+public replies, set up rules and feeds that keep replying or posting on their own,
+publish or take down your link-in-bio pages, and delete posts, ideas, media, pages,
+feeds and rules in PosteAhora. For workspace owners and admins they can also invite
+people by email, change roles and remove people. They can't pay for anything or
+connect social accounts. The full list is in
 [plugin/README.md](plugin/README.md#what-the-servers-tools-can-do).
 
 **Skills**
 
 | Skill | What it does |
 |-------|--------------|
-| `collect-post-ideas` | Brainstorm ideas straight into your Ideas board (never publishes) |
+| `get-started` | Show connected workspaces and accounts, and what to ask for |
 | `schedule-content` | Create, schedule and publish posts across connected channels |
+| `manage-scheduled-posts` | Review, change, publish or delete planned posts |
+| `collect-post-ideas` | Brainstorm ideas straight into your Ideas board (never publishes) |
+| `create-post-media` | Get images and videos ready for a post |
+| `inbox-replies` | Read and answer messages and comments |
+| `auto-replies` | Rules that answer comments and messages on their own |
+| `import-and-feeds` | Posts from a CSV or an RSS feed |
+| `link-in-bio` | Build, edit and publish a link-in-bio page |
+| `team-access` | See, invite and remove workspace members |
 | `analytics-report` | Summarize performance and seed follow-up ideas |
 
 Just talk to Claude: *"schedule these 3 posts to Instagram and X for Tuesday
-morning"* or *"how did my posts do last month?"*
+morning"* or *"who commented on my posts today?"*
 
 ## Security
 

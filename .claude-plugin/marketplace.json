@@ -9,8 +9,8 @@
     {
       "name": "posteahora",
       "source": "./plugin",
-      "description": "Plan, schedule and publish social posts to 16 networks (Instagram, TikTok, YouTube, X, LinkedIn, Threads, Facebook, Bluesky, Pinterest, Google Business and more) from Claude. Bundles the hosted PosteAhora MCP connector (OAuth sign-in) and posting skills. The server's tools can publish and schedule posts to your connected accounts, set up auto-reply rules that send direct messages and public replies, publish your link-in-bio page, and delete posts, ideas and rules in PosteAhora. They can't make payments or change who has access.",
-      "version": "0.2.2",
+      "description": "Plan, schedule and publish social posts to 16 networks (Instagram, TikTok, YouTube, X, LinkedIn, Threads, Facebook, Bluesky, Pinterest, Google Business and more) from Claude. Bundles the hosted PosteAhora MCP connector (OAuth sign-in) and posting skills. The server's tools can publish and schedule posts to your connected accounts, send direct messages and public comment replies, set up auto-reply rules and RSS feeds that keep posting or replying on their own, publish or take down your link-in-bio pages, delete posts, ideas, media, pages, feeds and rules in PosteAhora, and, for workspace owners and admins, invite people by email, change their roles or remove them. They can't make payments or connect social accounts.",
+      "version": "1.0.0",
       "author": {
         "name": "PosteAhora",
         "url": "https://posteahora.com"
