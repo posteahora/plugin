@@ -1,42 +1,59 @@
 ---
 name: collect-post-ideas
-description: >
-  Brainstorm social post ideas for the user's niche and push them into the
-  PosteAhora kanban (Ideas board → "Unassigned" column) using the posteahora MCP
-  tools. Trigger on "collect post ideas", "give me some ideas", "fill my ideas
-  board", "brainstorm post ideas", "add ideas to PosteAhora", or similar.
+description: Brainstorm social media post ideas for the user's niche and save them to the PosteAhora Ideas board without publishing anything, or turn a saved idea into a post. Use when the user asks for post ideas, a content backlog, or to fill or review their Ideas board.
 ---
 
-# Collect post ideas → PosteAhora kanban
+# Collect post ideas
 
-Use this when the user wants a batch of fresh post ideas dropped straight into
-their PosteAhora Ideas board. The board is the backlog — this skill only creates
-**ideas**, never publishes anything.
+The Ideas board is the backlog. This skill only saves ideas; nothing is published.
 
-## Inputs to gather (ask only if missing)
-- **Niche / topic** (e.g. "journaling app Mulu", "personal founder brand").
-- **How many** ideas (default 8).
-- **Language / tone** (default: match the user's message language).
-- Optional **tags** to attach (e.g. `eng`, `mulu`).
+## Gather (ask only what is missing)
 
-## Steps
-1. If niche is unclear, ask one short clarifying question. Otherwise proceed.
-2. Generate the requested number of distinct ideas. For each idea produce:
-   - a short **title** (≤ 60 chars),
-   - a draft **caption** (1–3 sentences, on-brand, hook-first),
-   - 2–4 **tags**.
-   Vary angles: educational, story, contrarian, behind-the-scenes, social proof,
-   question/poll, listicle, before/after.
-3. For **each** idea, call the `create_idea` tool with:
-   `{ title, caption, tags, status: "unassigned" }`.
-   Call it once per idea (do not batch into one call).
-4. After all ideas are created, summarize what landed: a numbered list of the
-   titles, and tell the user they're in the Ideas board under "Unassigned",
-   ready to drag into Todo / promote to a post.
+- **Niche or topic**, for example "a journaling app" or "my founder brand".
+- **How many** ideas; default 8.
+- **Language and tone**; default to the language the user writes in.
+- Optional **tags** for filtering the board.
 
-## Guardrails
-- Never call `create_post`, `schedule_post`, or anything that publishes.
-- Don't invent media URLs. Leave `mediaUrls` empty unless the user supplied one.
-- If a `create_idea` call fails, report which idea failed and continue with the
-  rest — don't abort the whole batch.
-- Keep captions free of fabricated stats or claims.
+If the user has posted before and wants ideas based on what worked, read
+`get_analytics` first and build on the best performers.
+
+## Write the ideas
+
+For each idea:
+
+- a short **title** (up to 60 characters);
+- a **caption**, hook first, already ready to publish;
+- 2 to 4 **tags**.
+
+Vary the angle across the batch: how-to, story, contrarian take, behind the scenes,
+social proof, question or poll, list, before and after.
+
+An idea becomes a real post later and its caption ships byte for byte, so:
+
+- one empty line between blocks, real line breaks, never the two characters `\n`;
+- no Markdown (`**bold**`, `- bullets` and `[text](url)` show up literally);
+- hashtags inside the caption as the last block. `tags` only label the board and
+  never reach a network.
+
+## Save
+
+Show the list and ask before saving when the user may want to edit it; save
+directly when they asked you to just fill the board.
+
+Call `create_idea` once per idea with `{ title, caption, tags, status: "unassigned" }`.
+Leave `mediaUrls` empty unless the user gave media (see `create-post-media`).
+
+If one call fails, say which idea and keep going with the rest.
+
+Then report a numbered list of the saved titles and where they are: the Ideas board,
+column "Unassigned".
+
+## Work with existing ideas
+
+- `list_ideas` reads the board. Columns are `unassigned`, `todo`, `in_progress`,
+  `done`.
+- `update_idea` edits an idea or moves it with `status`; `tags` and `mediaUrls`
+  replace the whole list.
+- `delete_idea` removes one permanently. Confirm first.
+- To turn an idea into a post, take its caption and media into the
+  `schedule-content` skill, then move the idea to `done`.

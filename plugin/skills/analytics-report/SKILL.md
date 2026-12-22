@@ -1,37 +1,43 @@
 ---
 name: analytics-report
-description: >
-  Pull social analytics from PosteAhora and summarize how the user's posts are
-  performing across platforms, then optionally seed new ideas from what worked.
-  Trigger on "show my analytics", "how did my posts do", "how are my posts doing",
-  "analytics report", "which posts performed best", "what should I post more of",
-  or similar.
+description: Summarize how the user's published posts performed across networks with PosteAhora analytics, show the best posts and suggest what to post next. Use when the user asks how their posts did, for an analytics report, or what content works best.
 ---
 
-# Analytics report → PosteAhora
+# Analytics report
 
-Use this when the user wants to understand performance. This skill is **read-only**
-for metrics — it never publishes.
+This skill only reads data. It never publishes.
 
-## Steps
-1. Call **`get_analytics`**. Choose the window from the user's ask:
-   `period` = `7d` | `30d` (default) | `90d` | `all`. Pass a `platform` filter only
-   if the user asked about one network.
-2. Summarize the returned data:
-   - **Headline totals** — views, likes, comments, shares (from `summary.totals`).
-   - **Per-platform breakdown** — which network is pulling weight
-     (`summary.byPlatform`).
-   - **Top posts** — rank `posts` by engagement (likes + comments + shares, or
-     `totalInteractions`) and show the best few with their captions.
-3. Offer a takeaway: what format/topic/platform is working, and what to double down
-   on. Keep it concrete and tied to the numbers.
-4. **Optionally**, if the user wants to act on it, offer to add follow-up ideas to
-   their board with `create_idea` (that's the `collect-post-ideas` flow) — ask
-   before creating anything.
+## Read
 
-## Guardrails
-- Read-only: never call `create_post`, `schedule_post`, or `publish_post_now` here.
-- Never invent numbers. Report only what `get_analytics` returns.
-- If a metric is `null`, say the platform doesn't report it — don't show it as `0`.
-- Metrics refresh hourly, so very recent posts may show little or no data yet — say
-  so rather than implying they underperformed.
+Call `get_analytics`:
+
+- `period`: `7d`, `30d` (default), `90d` or `all`, by published date. Pick it from
+  the user's question.
+- `platform`: only when the user asks about one network, for example `instagram`.
+
+## Summarize
+
+1. **Totals** from `summary.totals`: views, likes, comments, shares, and reach,
+   saves or impressions where present.
+2. **By network** from `summary.byPlatform`: which network brings most of the
+   engagement, and which lags.
+3. **Top posts** from `posts`: rank by engagement (likes + comments + shares) and
+   show the best three to five with the first line of the caption, the network and
+   the numbers.
+4. **Takeaway**: one to three concrete points tied to the numbers, such as which
+   format, topic, network or posting time to do more of.
+
+Use a short table for the per-network breakdown when there are several networks.
+
+## Be accurate
+
+- Report only numbers `get_analytics` returned. Never estimate or fill gaps.
+- A `null` metric means the network does not report it; say so instead of showing 0.
+- Metrics sync from each network about once an hour, so posts from the last few
+  hours may show little or nothing yet. Say that rather than calling them weak.
+- No published posts in the period: say so and offer a longer period.
+
+## Next step
+
+Offer to turn the takeaways into new ideas with the `collect-post-ideas` skill. Ask
+before saving anything.

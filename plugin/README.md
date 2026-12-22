@@ -12,13 +12,21 @@ You need a PosteAhora account with at least one connected social account.
 ## What's inside
 - `.mcp.json` declares one remote MCP server, `https://mcp.posteahora.com/mcp`.
   You sign in with OAuth; there is nothing to edit or export.
-- `skills/` holds three skills:
+- `skills/` holds eleven skills:
 
 | Skill | What it does |
 |-------|--------------|
-| `collect-post-ideas` | Brainstorms post ideas and saves them to your Ideas board. Never publishes. |
+| `get-started` | Shows the connected workspaces and accounts and what you can ask for. Read-only. |
 | `schedule-content` | Drafts, schedules or publishes posts. Shows the full plan and waits for your yes before anything goes out. |
-| `analytics-report` | Reads views, likes, comments and shares for published posts and summarizes what worked. Read-only. |
+| `manage-scheduled-posts` | Reviews planned and failed posts; changes, publishes or deletes them after your yes. |
+| `collect-post-ideas` | Brainstorms post ideas and saves them to your Ideas board. Never publishes. |
+| `create-post-media` | Puts images and videos into PosteAhora so a post can use them. |
+| `inbox-replies` | Shows new messages and comments and sends the replies you approve. |
+| `auto-replies` | Sets up rules that answer comments and messages on their own, after your yes. |
+| `import-and-feeds` | Creates posts from a CSV or from an RSS feed, after a preview. |
+| `link-in-bio` | Builds, edits and publishes your link-in-bio page. |
+| `team-access` | Shows who has access; invites, changes roles or removes people after your yes. |
+| `analytics-report` | Reads views, likes, comments and shares and summarizes what worked. Read-only. |
 
 The plugin contains no hooks, scripts or local commands.
 
@@ -27,38 +35,61 @@ The plugin contains no hooks, scripts or local commands.
 The plugin brings one remote server, `https://mcp.posteahora.com/mcp`. Some of
 its tools act on your real accounts. In plain words:
 
-**Publish and send in public, under your accounts' names**
+**Publish posts and pages in public**
 - `create_post` (with status `published`), `publish_post_now` and `approve_post`
-  publish posts to the social accounts you name. `schedule_post` and
-  `update_post` set a post to publish later without another question.
+  publish posts to the social accounts you name. `schedule_post`, `update_post`
+  and `import_posts` (up to 500 posts from a CSV) can set posts to publish later
+  without another question.
+- `create_feed` and `update_feed` turn new items of an RSS feed into posts. By
+  default they become drafts; with `autoPublish` they go public with no review.
+- `publish_link_page` makes the draft of your link-in-bio page public.
+  `create_link_page`, `update_link_page` and the block tools can do the same when
+  told to publish. `update_link_page` can also change the page's address or take
+  it offline.
+
+**Send messages to people**
+- `send_message` sends a direct message from your account, and `reply_to_comment`
+  posts a public reply. Both reach people at once and can't be unsent here.
 - `create_automation` and `update_automation` set up auto-reply rules. While a
   rule is on, PosteAhora itself sends direct messages, posts public replies,
   likes or hides comments for people who write to your account, day and night,
   until you pause or delete the rule.
-- `publish_link_page` makes the draft of your link-in-bio page public.
+
+**Change who has access (workspace owners and admins only)**
+- `invite_member` emails an invitation to join your workspace.
+  `cancel_invitation` cancels it.
+- `change_member_role` changes a person's role, and `remove_member` takes their
+  access away. No tool gives the Admin role or changes owners and admins.
 
 **Delete**
 - `delete_post` removes a post from PosteAhora and cancels it if it was
   scheduled. It does not remove a post that is already live on a network.
-- `delete_idea` and `delete_automation` delete an idea or a rule for good.
+- `undo_import` deletes the drafts and scheduled posts of one CSV import.
+- `delete_media` deletes an uploaded file for good. A file in use is refused
+  unless the tool is told to force it.
+- `delete_link_page` deletes a page with its address and statistics for good;
+  `delete_link_block` removes one block from the draft.
+- `delete_idea`, `delete_feed` and `delete_automation` delete an idea, a feed or
+  a rule for good.
 
 **Create or change things inside your workspace**
 - `create_post` (drafts), `update_post`, `request_post_changes`, `create_idea`,
-  `update_idea`, `add_link_to_page`, `create_report`.
+  `update_idea`, `create_link_page`, `add_link_to_page`, `update_link_block`,
+  `create_report`, `mark_conversation`.
 - `media_import_url`, `create_upload_url` and `upload_media_inline` put a media
   file you choose into PosteAhora storage, at a public link.
 
 **Only read**
 - `list_workspaces`, `list_accounts`, `list_boards`, `list_presets`,
   `list_posts`, `get_post_status`, `list_ideas`, `list_account_media`,
-  `get_analytics`, `get_best_times`, `list_link_pages`, `get_link_page_stats`,
-  `list_reports`, `get_report`, `list_automations`, `get_automation`,
-  `list_automation_events`.
+  `list_media`, `get_analytics`, `get_best_times`, `list_inbox`,
+  `get_conversation`, `list_feeds`, `list_link_pages`, `get_link_page`,
+  `get_link_page_stats`, `list_reports`, `get_report`, `list_automations`,
+  `get_automation`, `list_automation_events`, `list_team`, `get_profile`.
 
 **What no tool can do**
 - Pay, buy or change your plan.
-- Change who has access: no tool invites people, changes roles, reads or sets
-  passwords, or connects and disconnects social accounts.
+- Read or set passwords, or connect and disconnect social accounts.
 
 Tools that publish, overwrite or delete are marked as destructive, so Claude
 Code asks for your permission first unless you have allowed them. The skills in
@@ -69,16 +100,19 @@ published.
 1. Install the plugin.
 2. In Claude Code, run `/mcp`, pick **posteahora** and choose **Authenticate**.
    On claude.ai and the desktop app, connect PosteAhora when Claude asks.
-3. Sign in to PosteAhora in the browser (email or Google) and pick the
-   workspace Claude should work in.
+3. Sign in to PosteAhora in the browser (email or Google) and tick the
+   workspaces Claude may work in.
 
-Every tool call runs in that workspace with your role there: a viewer can read
-but not create or publish. To switch workspaces, disconnect and sign in again.
+Every tool call runs in one of those workspaces with your role there: a viewer can
+read but not create or publish. With several workspaces ticked, each call names the
+one it is for. To change the list, disconnect and sign in again.
 
 ## Example prompts
 - "Brainstorm 8 post ideas about our spring launch and add them to my ideas board."
 - "Schedule this caption to Instagram and LinkedIn for Tuesday at 9:00: …"
 - "Post this to X and Threads now: …" (Claude shows the plan and asks first)
+- "Who wrote to me today? Draft replies." (Claude sends only what you approve)
+- "DM the guide link to everyone who comments GUIDE on my latest post."
 - "How did my posts do in the last 30 days? Which network worked best?"
 - "Which of my scheduled posts failed this week, and why?"
 
