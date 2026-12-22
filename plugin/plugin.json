@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "posteahora",
+  "version": "1.0.0",
+  "description": "Plan, schedule and publish social posts to 16 networks through the hosted PosteAhora MCP server (OAuth sign-in, no API key), with skills for media, ideas, inbox replies, auto-replies, analytics, link-in-bio pages and team access. The tools can publish posts, send messages and public replies, delete content in PosteAhora and, for owners and admins, manage team access.",
+  "author": {
+    "name": "PosteAhora",
+    "email": "hello@posteahora.com",
+    "url": "https://posteahora.com"
+  },
+  "homepage": "https://posteahora.com/mcp",
+  "repository": "https://github.com/posteahora/plugin",
+  "license": "MIT",
+  "keywords": [
+    "social-media",
+    "scheduling",
+    "instagram",
+    "tiktok",
+    "linkedin",
+    "youtube",
+    "x",
+    "threads",
+    "bluesky",
+    "pinterest",
+    "content-calendar",
+    "analytics"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "posteahora": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}
