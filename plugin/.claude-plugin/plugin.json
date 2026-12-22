@@ -1,8 +1,8 @@
 {
   "name": "posteahora",
   "displayName": "PosteAhora",
-  "version": "0.2.1",
-  "description": "Plan content, collect post ideas, and publish to 16 social networks (Instagram, TikTok, YouTube, X, LinkedIn, Threads, Facebook, Bluesky, Pinterest, Google Business and more) from Claude, powered by PosteAhora.",
+  "version": "0.2.2",
+  "description": "Plan content, collect post ideas, and publish to 16 social networks (Instagram, TikTok, YouTube, X, LinkedIn, Threads, Facebook, Bluesky, Pinterest, Google Business and more) from Claude, powered by PosteAhora. The server's tools can publish and schedule posts to your connected accounts, set up auto-reply rules that send direct messages and public replies, publish your link-in-bio page, and delete posts, ideas and rules in PosteAhora. They can't make payments or change who has access.",
   "author": {
     "name": "PosteAhora",
     "email": "hello@posteahora.com",
@@ -25,7 +25,7 @@
     "content-calendar",
     "analytics"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://posteahora.com/docs/mcp/claude",
   "supportUrl": "https://posteahora.com/docs/mcp/claude",
   "privacyPolicyUrl": "https://posteahora.com/privacy",
