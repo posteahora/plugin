@@ -68,10 +68,13 @@ switch workspaces, clear the authentication in `/mcp` and sign in again.
 
 ## What's included
 
-**MCP connector** — 32 tools: accounts, posts (`create_post`, `schedule_post`,
+**MCP connector**: accounts, posts (`create_post`, `schedule_post`,
 `publish_post_now`), ideas, media upload, analytics, link-in-bio pages,
-engagement automations and client reports. Publishing tools are marked
-destructive, so Claude asks before anything goes out.
+auto-reply rules and client reports. Its tools can publish posts to your social
+accounts, set up rules that send direct messages and public replies for you,
+publish your link-in-bio page, and delete posts, ideas and rules in PosteAhora.
+They can't pay for anything or change who has access. The full list is in
+[plugin/README.md](plugin/README.md#what-the-servers-tools-can-do).
 
 **Skills**
 
