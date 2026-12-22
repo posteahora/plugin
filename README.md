@@ -45,6 +45,14 @@ The repository carries a Kimi plugin manifest (`.kimi-plugin/plugin.json`) with
 the same hosted MCP server and skills. Sign in once with
 `/mcp-config login posteahora`; a browser window opens for the PosteAhora sign-in.
 
+### Hermes and other Agent Plugins hosts
+
+`plugin/` is also a portable [Agent Plugins](https://agent-plugins.org) v1 package
+(`plugin.json`, `mcp.json` and `skills/`). It contains no code. In Hermes the
+server is marked untrusted, so Hermes asks before every tool call.
+
+A paid PosteAhora plan is required; new accounts start with a 7-day trial (card needed).
+
 ## Sign in
 
 The plugin connects to the hosted PosteAhora MCP server at

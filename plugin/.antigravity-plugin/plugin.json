@@ -1,0 +1,35 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "posteahora",
+  "displayName": "PosteAhora",
+  "description": "Schedule and publish posts to 16 social networks, read analytics, answer messages and comments, and set up auto-replies.",
+  "version": "1.0.0",
+  "logo": ".claude-plugin/icon.png",
+  "suggestedPrompts": [
+    "Schedule this caption to Instagram and LinkedIn for Tuesday at 13:00",
+    "How did my posts do in the last 7 days?",
+    "Show the unread comments and draft replies"
+  ],
+  "author": {
+    "name": "PosteAhora",
+    "email": "hello@posteahora.com",
+    "url": "https://posteahora.com"
+  },
+  "homepage": "https://posteahora.com/mcp",
+  "repository": "https://github.com/posteahora/plugin",
+  "license": "MIT",
+  "keywords": [
+    "social-media",
+    "scheduling",
+    "instagram",
+    "tiktok",
+    "linkedin",
+    "youtube",
+    "x",
+    "threads",
+    "bluesky",
+    "pinterest",
+    "content-calendar",
+    "analytics"
+  ]
+}
