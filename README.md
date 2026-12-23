@@ -6,6 +6,9 @@ can plan, schedule and publish social content across 16 networks: Instagram,
 TikTok, YouTube, X, LinkedIn, Threads, Facebook, Bluesky, Pinterest, Google
 Business and more — right from your editor.
 
+PosteAhora is a paid service: you need an account on a paid plan. Every plan
+starts with a 7-day free trial, and a card is required to start it.
+
 ## Install
 
 ### Claude Code

@@ -1,6 +1,6 @@
 ---
 name: create-post-media
-description: Get images and videos into PosteAhora so they can be attached to a post or idea, from a public link, a Google Drive or Dropbox share link, or a file the user has. Use when a post needs media, or when the user shares an image or video to post.
+description: Get images and videos into PosteAhora so they can be attached to a post or idea, from a public link, a Google Drive or Dropbox share link, or a file the user has. Use when a PosteAhora post or idea needs media, or when the user shares an image or video to post with PosteAhora.
 ---
 
 # Add media to a post

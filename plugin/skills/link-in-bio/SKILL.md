@@ -1,6 +1,6 @@
 ---
 name: link-in-bio
-description: Create, edit, publish and measure a PosteAhora link-in-bio page (posteahora.com/@handle) with links, social icons, text, gallery, video, app and email sign-up blocks. Use when the user wants a bio link page, to add or change a link on it, restyle it, or see how many clicks it gets.
+description: Create, edit, publish and measure a PosteAhora link-in-bio page (posteahora.com/@handle) with links, social icons, text, gallery, video, app and email sign-up blocks. Use when the user wants a PosteAhora bio link page, to add or change a link on it, restyle it, or see how many clicks it gets.
 ---
 
 # Link-in-bio pages

@@ -1,6 +1,6 @@
 ---
 name: auto-replies
-description: Set up, check and fix PosteAhora auto-replies on Instagram, Facebook Pages, Threads, Bluesky and Mastodon, such as a DM to everyone who comments a keyword, a reply to incoming DMs, a public reply or hiding spam, optionally only for Instagram followers. Use when the user asks for comment-to-DM, keyword auto-replies, a lead magnet sent by DM, "send the link to everyone who comments", or why an auto-reply did not fire.
+description: Set up, check and fix PosteAhora auto-replies on Instagram, Facebook Pages, Threads, Bluesky and Mastodon, such as a DM to everyone who comments a keyword, a reply to incoming DMs, a public reply or hiding spam, optionally only for Instagram followers. Use when the user wants PosteAhora to handle comment-to-DM, keyword auto-replies, a lead magnet sent by DM or "send the link to everyone who comments", or asks why a PosteAhora auto-reply did not fire.
 ---
 
 # Auto-replies

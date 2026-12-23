@@ -7,7 +7,8 @@ Mastodon, Telegram, Discord, WordPress, Dev.to, Tumblr and Google Business
 Profile), keep a backlog of post ideas, and report on how published posts
 performed.
 
-You need a PosteAhora account with at least one connected social account.
+You need a PosteAhora account on a paid plan, with at least one connected social
+account. Every plan starts with a 7-day free trial; a card is required to start it.
 
 ## What's inside
 - `.mcp.json` declares one remote MCP server, `https://mcp.posteahora.com/mcp`.

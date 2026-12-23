@@ -1,6 +1,6 @@
 ---
 name: collect-post-ideas
-description: Brainstorm social media post ideas for the user's niche and save them to the PosteAhora Ideas board without publishing anything, or turn a saved idea into a post. Use when the user asks for post ideas, a content backlog, or to fill or review their Ideas board.
+description: Brainstorm social media post ideas for the user's niche and save them to the PosteAhora Ideas board without publishing anything, or turn a saved idea into a post. Use when the user wants post ideas saved to PosteAhora, or asks to fill, review or use their PosteAhora Ideas board.
 ---
 
 # Collect post ideas
