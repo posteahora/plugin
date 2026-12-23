@@ -25,6 +25,9 @@
     "content-calendar",
     "analytics"
   ],
+  "interface": {
+    "displayName": "PosteAhora"
+  },
   "extensions": {
     "com.nousresearch.hermes": {
       "servers": {
