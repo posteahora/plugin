@@ -1,6 +1,6 @@
 ---
 name: import-and-feeds
-description: Create many PosteAhora posts at once from a CSV or a table, undo an import, and turn an RSS or blog feed into posts automatically. Use when the user has a spreadsheet or content plan to load, wants to schedule in bulk, or wants new blog articles posted to their networks.
+description: Create many PosteAhora posts at once from a CSV or a table, undo an import, and turn an RSS or blog feed into posts automatically. Use when the user wants to load a spreadsheet or content plan into PosteAhora, schedule in bulk with PosteAhora, or have PosteAhora post new blog articles to their networks.
 ---
 
 # Bulk import and RSS feeds

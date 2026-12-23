@@ -1,6 +1,6 @@
 ---
 name: analytics-report
-description: Summarize how the user's published posts performed across networks with PosteAhora analytics, show the best posts and suggest what to post next. Use when the user asks how their posts did, for an analytics report, or what content works best.
+description: Summarize how the user's published posts performed across networks with PosteAhora analytics, show the best posts and suggest what to post next. Use when the user asks how their PosteAhora posts did, for a PosteAhora analytics report, or what works best on the accounts connected to PosteAhora.
 ---
 
 # Analytics report

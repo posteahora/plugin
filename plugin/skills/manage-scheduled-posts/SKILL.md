@@ -1,6 +1,6 @@
 ---
 name: manage-scheduled-posts
-description: Review a user's PosteAhora posts (scheduled, drafts, published and failed) and change, reschedule, publish or delete the ones that have not gone out yet. Use when the user asks what is planned, what failed, or wants to move, edit or cancel a post.
+description: Review a user's PosteAhora posts (scheduled, drafts, published and failed) and change, reschedule, publish or delete the ones that have not gone out yet. Use when the user asks what is planned or what failed in PosteAhora, or wants to move, edit or cancel a PosteAhora post.
 ---
 
 # Review and change posts

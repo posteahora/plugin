@@ -1,6 +1,6 @@
 ---
 name: schedule-content
-description: Create a draft, scheduled or immediate social media post with PosteAhora, including X and Threads threads, Instagram and Facebook first comments, per-network captions and the options YouTube, TikTok and Pinterest require. Use when the user asks to post, publish, schedule or plan content on their connected accounts.
+description: Create a draft, scheduled or immediate social media post with PosteAhora, including X and Threads threads, Instagram and Facebook first comments, per-network captions and the options YouTube, TikTok and Pinterest require. Use when the user asks to post, publish, schedule or plan content with PosteAhora or on the accounts connected to it.
 ---
 
 # Schedule and publish posts

@@ -1,6 +1,6 @@
 ---
 name: inbox-replies
-description: Read and answer the direct messages and comments people sent to the user's connected social accounts, through the PosteAhora inbox. Use when the user asks what is new in their inbox, who commented or wrote to them, or wants to reply to a message or comment.
+description: Read and answer the direct messages and comments people sent to the user's connected social accounts, through the PosteAhora inbox. Use when the user asks what is new in their PosteAhora inbox, who commented or wrote to them on the accounts connected to PosteAhora, or wants to answer a message or comment through PosteAhora.
 ---
 
 # Inbox: messages and comments
