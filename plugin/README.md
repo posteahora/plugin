@@ -18,7 +18,7 @@ account. Every plan starts with a 7-day free trial; a card is required to start 
 | Skill | What it does |
 |-------|--------------|
 | `get-started` | Shows the connected workspaces and accounts and what you can ask for. Read-only. |
-| `schedule-content` | Drafts, schedules or publishes posts. Shows the full plan and waits for your yes before anything goes out. |
+| `schedule-content` | Drafts, schedules or publishes posts. Tells Claude to show the full plan and wait for your yes first. |
 | `manage-scheduled-posts` | Reviews planned and failed posts; changes, publishes or deletes them after your yes. |
 | `collect-post-ideas` | Brainstorms post ideas and saves them to your Ideas board. Never publishes. |
 | `create-post-media` | Puts images and videos into PosteAhora so a post can use them. |
@@ -92,10 +92,12 @@ its tools act on your real accounts. In plain words:
 - Pay, buy or change your plan.
 - Read or set passwords, or connect and disconnect social accounts.
 
-Tools that publish, overwrite or delete are marked as destructive, so Claude
-Code asks for your permission first unless you have allowed them. The skills in
-this plugin also show the plan and wait for your yes before anything is
-published.
+Whether Claude Code asks before a tool runs depends on your permission settings:
+a tool you have allowed runs without asking. Tools that publish at once, overwrite
+or delete are marked as destructive; `schedule_post`, `import_posts` and
+`create_feed` are not, although they can lead to public posts later. The
+`schedule-content` skill tells Claude to show the plan and wait for your yes. That is an
+instruction to Claude, not a lock on the server.
 
 ## Setup
 1. Install the plugin.
@@ -111,8 +113,8 @@ one it is for. To change the list, disconnect and sign in again.
 ## Example prompts
 - "Brainstorm 8 post ideas about our spring launch and add them to my ideas board."
 - "Schedule this caption to Instagram and LinkedIn for Tuesday at 9:00: …"
-- "Post this to X and Threads now: …" (Claude shows the plan and asks first)
-- "Who wrote to me today? Draft replies." (Claude sends only what you approve)
+- "Post this to X and Threads now: …" (the skill tells Claude to show the plan first)
+- "Who wrote to me today? Draft replies." (the skill tells Claude to send only what you approve)
 - "DM the guide link to everyone who comments GUIDE on my latest post."
 - "How did my posts do in the last 30 days? Which network worked best?"
 - "Which of my scheduled posts failed this week, and why?"
